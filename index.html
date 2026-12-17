@@ -10,126 +10,59 @@
 <title>MY MORNING｜朝のルーティン</title>
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e5eaf1;--blue:#3267d6;--green:#16834b;--soft:#eaf2ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
-main{max-width:560px;margin:auto;padding:22px 16px 40px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.brand{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--blue)}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700}
-button:focus-visible,input:focus-visible{outline:3px solid #9bbcff;outline-offset:2px}
-.ghost{background:#eef2f8;color:#334155}
-.primary{background:var(--blue);color:white;width:100%}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif}
+main{max-width:560px;margin:auto;padding:22px 16px 40px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+.brand{font-size:13px;font-weight:800;letter-spacing:.13em;color:var(--blue)}button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid #9bbcff;outline-offset:2px}.ghost{background:#eef2f8;color:#334155}.primary{background:var(--blue);color:white;width:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:13px 0;box-shadow:0 4px 16px #1b31500a}
-h1{font-size:27px;line-height:1.3;margin:4px 0 6px}
-h2{font-size:17px;margin:0 0 14px}
-.sub{color:var(--muted);font-size:13px}
-.timebox{background:#edf3ff;border-radius:16px;padding:17px;margin-top:18px}
-.timebox .big{font-size:35px;font-weight:850;letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.timebox .small{font-size:13px;color:#53647e}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.progress{height:10px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 15px}
-.bar{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
-.task{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}
-.task:last-child{border-bottom:0}
-.task input{width:23px;height:23px;accent-color:var(--green);flex:none}
-.taskname{flex:1;font-weight:650}
-.task.done .taskname{text-decoration:line-through;color:#82909f}
-.tasktime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.message{text-align:center;background:#eef8f1;color:#17643d;padding:14px;border-radius:14px;font-weight:750}
-.actions{display:flex;gap:9px;margin-top:12px}
-.actions button{flex:1}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
-input[type=text],input[type=time]{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:10px;font:inherit;background:white;color:var(--ink)}
-.editoritem{display:grid;grid-template-columns:1fr 104px 40px;gap:7px;align-items:end;margin:10px 0}
-.delete{background:#fff0f0;color:#a33;padding:10px}
-.note{font-size:12px;line-height:1.7;color:var(--muted)}
-.hidden{display:none}
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}
+h1{font-size:27px;line-height:1.3;margin:4px 0 6px}h2{font-size:17px;margin:0 0 14px}.sub{color:var(--muted);font-size:13px}
+.timebox{background:#edf3ff;border-radius:16px;padding:17px;margin-top:18px}.timebox .big{font-size:35px;font-weight:850;letter-spacing:.02em;font-variant-numeric:tabular-nums}.timebox .small{font-size:13px;color:#53647e}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:10px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 15px}.bar{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .2s}
+.task{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.task input{width:23px;height:23px;accent-color:var(--green);flex:none}.taskname{flex:1;font-weight:650}.task.done .taskname{text-decoration:line-through;color:#82909f}.tasktime{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.message{text-align:center;background:#eef8f1;color:#17643d;padding:14px;border-radius:14px;font-weight:750}.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1}
+label.field{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}input[type=text],input[type=time]{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.editoritem{display:grid;grid-template-columns:minmax(0,1fr) 108px 42px;gap:7px;align-items:center;margin:10px 0}.editoritem input{min-width:0}.delete{background:#fff0f0;color:#a33;padding:10px}.note{font-size:12px;line-height:1.7;color:var(--muted)}.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:20px}.settings-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.settings-head h2{margin:0}
 @media(min-width:520px){main{padding-top:32px}}
 </style>
 </head>
-<body>
-<main>
-<header><div class="brand">MY MORNING</div><span class="sub">朝のミッション</span></header>
-<section>
-  <div class="sub" id="today"></div>
-  <h1>今日も時間どおりに！</h1>
-  <div class="sub">ひとつずつ進めよう。終わったらチェック！</div>
-  <div class="timebox">
-    <div class="small">家を出るまで</div>
-    <div class="big" id="countdown">--:--:--</div>
-    <div class="small" id="departureLabel">目標出発時刻 7:50</div>
-  </div>
-</section>
-
-<section class="card">
-  <div class="row"><h2>今日のミッション</h2><strong id="countLabel">0 / 7</strong></div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <div id="tasks"></div>
-  <div class="message" id="message">まずは最初のミッションから！</div>
-  <div class="actions">
-    <button class="ghost" id="resetBtn" type="button">今日のチェックをリセット</button>
-  </div>
-</section>
-
-
-
-<section class="card">
-  <h2>使い方</h2>
-  <p class="note">① 時刻になったら、表示された行動を始める。<br>② 終わったらチェックを入れる。<br>③ 出発時刻までの残り時間を見て、次の行動へ。<br>④ 必要なら「設定」から自分に合う内容に変更する。</p>
-</section>
-<footer>MY MORNING · このページは端末内で動作します</footer>
-</main>
+<body><main>
+<header><div><div class="brand">MY MORNING</div><span class="sub">自分の朝を、自分で整えよう</span></div><button class="ghost" id="settingsToggle" type="button" aria-expanded="false">設定</button></header>
+<section><div class="sub" id="today"></div><h1>今日も時間どおりに！</h1><div class="sub">ひとつずつ進めよう。終わったらチェック！</div>
+<div class="timebox"><div class="small">家を出るまで</div><div class="big" id="countdown">--:--:--</div><div class="small" id="departureLabel"></div></div></section>
+<section class="card"><div class="row"><h2>今日のミッション</h2><strong id="countLabel">0 / 0</strong></div><div class="progress"><div class="bar" id="bar"></div></div><div id="tasks"></div><div class="message" id="message">まずは最初のミッションから！</div>
+<div class="actions"><button class="ghost" id="resetBtn" type="button">今日のチェックをリセット</button></div></section>
+<section class="card hidden" id="settingsPanel"><div class="settings-head"><h2>自分の朝の設定</h2><span class="sub">この端末に保存</span></div>
+<p class="note">自分に合う出発時刻と行動を設定しよう。時刻は「その行動を始める目安」です。</p>
+<label class="field" for="departureInput">家を出る時刻</label><input id="departureInput" type="time" value="07:50">
+<label class="field">朝の行動リスト</label><div id="editor"></div>
+<div class="actions"><button class="ghost" id="addTaskBtn" type="button">＋ 行動を追加</button></div>
+<div style="height:12px"></div><button class="primary" id="saveSettings" type="button">設定を保存する</button>
+<div class="actions"><button class="ghost" id="restoreDefaults" type="button">初期設定に戻す</button></div>
+<p class="note">※設定とチェック状況は、この端末のブラウザに保存されます。別の端末には自動で共有されません。</p></section>
+<section class="card"><h2>使い方</h2><p class="note">①「設定」から自分の出発時刻と朝の行動を決める。<br>② 行動が終わったらチェックを入れる。<br>③ 残り時間を見ながら、ひとつずつ進める。<br>④ うまくいかない日は、あとで設定を見直してみよう。</p></section>
+<footer>MY MORNING · 設定は端末内に保存されます</footer></main>
 <script>
-const DEFAULT_TASKS=[
- {name:"起床する",time:"07:00"},
- {name:"トイレ・洗顔",time:"07:05"},
- {name:"着替える",time:"07:15"},
- {name:"朝食を食べる",time:"07:25"},
- {name:"歯磨きをする",time:"07:40"},
- {name:"カバン・持ち物を確認する",time:"07:45"},
- {name:"家を出る！",time:"07:50"}
-];
-const $=id=>document.getElementById(id);
-const dateKey=()=>new Date().toLocaleDateString("sv-SE");
-let config=load("morning-config",{departure:"07:50",tasks:DEFAULT_TASKS});
-let checks=load("morning-checks",{date:dateKey(),done:[]});
-if(checks.date!==dateKey()) checks={date:dateKey(),done:[]};
-function load(k,fallback){try{const v=localStorage.getItem(k);return v?JSON.parse(v):fallback}catch(e){return fallback}}
-function persist(){try{localStorage.setItem("morning-config",JSON.stringify(config));localStorage.setItem("morning-checks",JSON.stringify(checks))}catch(e){alert("端末に保存できませんでした。ブラウザの設定をご確認ください。")}}
+const DEFAULT_CONFIG={departure:"07:50",tasks:[{name:"起床する",time:"07:00"},{name:"トイレ・洗顔",time:"07:05"},{name:"着替える",time:"07:15"},{name:"朝食を食べる",time:"07:25"},{name:"歯磨きをする",time:"07:40"},{name:"カバン・持ち物を確認する",time:"07:45"},{name:"家を出る！",time:"07:50"}]};
+const $=id=>document.getElementById(id),dateKey=()=>new Date().toLocaleDateString("sv-SE");
+function load(key,fallback){try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback}catch(e){return fallback}}
+let config=load("morning-config",JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
+let checks=load("morning-checks",{date:dateKey(),done:[]});if(checks.date!==dateKey())checks={date:dateKey(),done:[]};
+function persist(){try{localStorage.setItem("morning-config",JSON.stringify(config));localStorage.setItem("morning-checks",JSON.stringify(checks));return true}catch(e){alert("端末に保存できませんでした。ブラウザの設定をご確認ください。");return false}}
 function render(){
- $("today").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
- $("departureLabel").textContent="目標出発時刻 "+config.departure;
- $("departure").value=config.departure;
- const root=$("tasks");root.innerHTML="";
- config.tasks.forEach((t,i)=>{
-  const row=document.createElement("label");row.className="task"+(checks.done.includes(i)?" done":"");
-  const cb=document.createElement("input");cb.type="checkbox";cb.checked=checks.done.includes(i);cb.setAttribute("aria-label",t.name+" 完了");
-  cb.addEventListener("change",()=>{checks.done=cb.checked?[...checks.done,i]:checks.done.filter(x=>x!==i);persist();render()});
-  const name=document.createElement("span");name.className="taskname";name.textContent=t.name;
-  const time=document.createElement("span");time.className="tasktime";time.textContent=t.time;
-  row.append(cb,name,time);root.append(row);
- });
- const n=checks.done.length,total=config.tasks.length,pct=total?Math.round(n/total*100):0;
- $("countLabel").textContent=n+" / "+total;$("bar").style.width=pct+"%";
- $("message").textContent=n===total?"全ミッションクリア！よくできました！":n===0?"まずは最初のミッションから！":pct>=70?"あと少し！最後までいこう！":"いい調子！ひとつずつ進めよう。";
+ $('today').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date());
+ $('departureLabel').textContent='目標出発時刻 '+config.departure;
+ const root=$('tasks');root.innerHTML='';
+ config.tasks.forEach((task,index)=>{const row=document.createElement('label');row.className='task'+(checks.done.includes(index)?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=checks.done.includes(index);cb.setAttribute('aria-label',task.name+' 完了');cb.addEventListener('change',()=>{checks.done=cb.checked?[...checks.done,index]:checks.done.filter(x=>x!==index);persist();render()});const name=document.createElement('span');name.className='taskname';name.textContent=task.name;const time=document.createElement('span');time.className='tasktime';time.textContent=task.time;row.append(cb,name,time);root.append(row)});
+ const total=config.tasks.length,done=checks.done.length,pct=total?Math.round(done/total*100):0;$('countLabel').textContent=done+' / '+total;$('bar').style.width=pct+'%';
+ $('message').textContent=done===total?'全ミッションクリア！よくできました！':done===0?'まずは最初のミッションから！':pct>=70?'あと少し！最後までいこう！':'いい調子！ひとつずつ進めよう。';
 }
-function updateClock(){
- const now=new Date(),[h,m]=config.departure.split(":").map(Number),target=new Date();target.setHours(h,m,0,0);
- let diff=target-now;
- if(diff<=0){$("countdown").textContent="出発時刻です！";$("countdown").style.fontSize="27px";return}
- $("countdown").style.fontSize="35px";
- const hh=Math.floor(diff/3600000),mm=Math.floor(diff%3600000/60000),ss=Math.floor(diff%60000/1000);
- $("countdown").textContent=[hh,mm,ss].map(v=>String(v).padStart(2,"0")).join(":");
-}
-
-$("resetBtn").addEventListener("click",()=>{if(confirm("今日のチェックをすべて外しますか？")){checks.done=[];checks.date=dateKey();persist();render()}});
-async function boot(){
- try { const response=await fetch('./routine.json',{cache:'no-store'}); if(response.ok){const master=await response.json(); if(master && Array.isArray(master.tasks)){config=master; localStorage.setItem('morning-config',JSON.stringify(config));}} } catch(e) {}
- render();updateClock();setInterval(updateClock,1000);
- if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
-}
-boot();
-</script>
-</body>
-</html>
+function updateClock(){const now=new Date(),[hour,minute]=config.departure.split(':').map(Number),target=new Date();target.setHours(hour,minute,0,0);const diff=target-now;if(diff<=0){$('countdown').textContent='出発時刻です！';$('countdown').style.fontSize='27px';return}$('countdown').style.fontSize='35px';const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);$('countdown').textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':')}
+function drawEditor(){const root=$('editor');root.innerHTML='';config.tasks.forEach((task,index)=>{const row=document.createElement('div');row.className='editoritem';const name=document.createElement('input');name.type='text';name.maxLength=40;name.value=task.name;name.setAttribute('aria-label','行動 '+(index+1));name.placeholder='例：着替える';name.addEventListener('input',()=>{task.name=name.value});const time=document.createElement('input');time.type='time';time.value=task.time;time.setAttribute('aria-label',task.name+' の時刻');time.addEventListener('change',()=>{task.time=time.value});const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='削除';del.setAttribute('aria-label',task.name+'を削除');del.addEventListener('click',()=>{if(config.tasks.length<=1){alert('行動は1つ以上必要です。');return}config.tasks.splice(index,1);drawEditor()});row.append(name,time,del);root.append(row)})}
+$('settingsToggle').addEventListener('click',()=>{const panel=$('settingsPanel'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden');$('settingsToggle').setAttribute('aria-expanded',String(opening));if(opening){$('departureInput').value=config.departure;drawEditor();panel.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('addTaskBtn').addEventListener('click',()=>{if(config.tasks.length>=15){alert('行動は15個まで登録できます。');return}config.tasks.push({name:'新しい行動',time:'07:00'});drawEditor()});
+$('saveSettings').addEventListener('click',()=>{const departure=$('departureInput').value;if(!departure){alert('出発時刻を設定してください。');return}if(config.tasks.some(t=>!t.name.trim()||!t.time)){alert('行動名と時刻をすべて入力してください。');return}config.departure=departure;config.tasks=config.tasks.map(t=>({name:t.name.trim(),time:t.time}));checks={date:dateKey(),done:[]};if(persist()){render();$('settingsPanel').classList.add('hidden');$('settingsToggle').setAttribute('aria-expanded','false');$('settingsToggle').textContent='設定';window.scrollTo({top:0,behavior:'smooth'})}});
+$('restoreDefaults').addEventListener('click',()=>{if(confirm('初期設定に戻しますか？今の設定は上書きされます。')){config=JSON.parse(JSON.stringify(DEFAULT_CONFIG));$('departureInput').value=config.departure;drawEditor()}});
+$('resetBtn').addEventListener('click',()=>{if(confirm('今日のチェックをすべて外しますか？')){checks={date:dateKey(),done:[]};persist();render()}});
+render();updateClock();setInterval(updateClock,1000);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
