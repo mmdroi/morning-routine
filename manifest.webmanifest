@@ -1,7 +1,7 @@
 {
-  "name": "MY MORNING｜朝のルーティン",
-  "short_name": "MY MORNING",
-  "description": "朝の行動をチェックして、出発時刻を目指すルーティン管理",
+  "name": "MY SUPPORT｜毎日の管理",
+  "short_name": "MY SUPPORT",
+  "description": "朝のルーティンと提出物を管理するアプリ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
